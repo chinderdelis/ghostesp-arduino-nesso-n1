@@ -1,7 +1,7 @@
 From e0055d67896fe965d0786db1f2e950bc5fce8971 Mon Sep 17 00:00:00 2001
 From: chinderdelis <62119203+chinderdelis@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 07:19:43 +0100
-Subject: [PATCH 2/3] Complete Arduino Nesso N1 board support
+Subject: [PATCH 2/4] Complete Arduino Nesso N1 board support
 
 Register the build target and splash name, document the board in the compatibility and vendor tables, and stop mapping KEY2 as a back button since it is the hardware power key.
 ---

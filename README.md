@@ -10,6 +10,12 @@ GhostESP is developed by the GhostESP-Revival team and contributors. All of the 
 - Community: <https://discord.gg/5cyNmUMgwh>
 - Pull request for this board: [GhostESP-Revival/GhostESP#462](https://github.com/GhostESP-Revival/GhostESP/pull/462)
 
+<p align="center">
+  <img src="docs/images/portal-dashboard.png" alt="Web interface dashboard" width="460">
+  <img src="docs/images/portal-phone.png" alt="Web interface terminal on a phone-sized screen" width="144">
+</p>
+<p align="center"><sub>Preview of the GhostESP web interface, rendered on a computer without a board connected. The terminal text comes from a Nesso N1 serial console.</sub></p>
+
 ## Contents
 
 - [Status](#status)
@@ -31,7 +37,7 @@ GhostESP is developed by the GhostESP-Revival team and contributors. All of the 
 | Upstream base | `Development-deki` at commit `0e5d8920f` (after `v2.2.3-pre4`) |
 | Toolchain | ESP-IDF v6.1 |
 | Release | `v2.2.3-pre4+nesso.1` |
-| Patches | 3, in `patches/` |
+| Patches | 4, in `patches/` |
 | Application size | about 4.2 MB of a 6 MB application partition |
 | Free heap after boot | about 42 KB (no PSRAM on this board) |
 | Hardware tested on | one Arduino Nesso N1 |
@@ -182,9 +188,9 @@ Pin assignments are in [docs/pinout.md](docs/pinout.md), hardware notes in [docs
 ## Repository layout
 
 ```text
-patches/        the port, as three patches on top of the locked upstream commit
+patches/        the port, as four patches on top of the locked upstream commit
 scripts/        bootstrap.sh, apply-patches.sh, build.sh, flash.sh
-docs/           hardware, pinout, flashing, tested features, known issues
+docs/           hardware, pinout, flashing, tested features, known issues, images
 upstream.lock   upstream repository, branch, commit, toolchain and board profile
 LICENSE         GPL-3.0
 NOTICE.md       origin of the code
@@ -233,6 +239,6 @@ Thank you to the authors for a firmware with a board-profile system that makes a
 
 Porting non ufficiale di [GhostESP](https://github.com/GhostESP-Revival/GhostESP) per la scheda Arduino Nesso N1 (ESP32-C6). Il firmware e le sue funzioni sono opera degli autori di GhostESP; qui c'è solo il supporto per questa scheda.
 
-Funzionano, e sono stati provati, schermo, tocco, KEY1, batteria, scansione WiFi e Bluetooth, pagina web, LoRa SX1262 (regione predefinita EU868) e app Meshtastic.
+Funzionano, e sono stati provati, schermo, tocco, KEY1, batteria, scansione WiFi e Bluetooth, pagina web, LoRa SX1262 (impostare la regione prima del primo uso; provato su EU868) e app Meshtastic.
 
 Prima di scrivere il firmware salvare quello presente con `read-flash` (comandi sopra). L'immagine `Ghost_ESP_IDF_FULL.bin` si scrive all'indirizzo 0 e cancella le impostazioni salvate. Montare l'antenna prima di accendere LoRa; su una scheda appena scritta serve `lora set txen 1`. KEY2 è il tasto di accensione e spegnimento. Licenza GPL-3.0.

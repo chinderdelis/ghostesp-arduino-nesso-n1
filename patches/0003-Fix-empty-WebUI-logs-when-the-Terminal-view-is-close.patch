@@ -1,7 +1,7 @@
 From eea8c750e029f8167144592a60420d5297825b65 Mon Sep 17 00:00:00 2001
 From: chinderdelis <62119203+chinderdelis@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 08:49:55 +0100
-Subject: [PATCH 3/3] Fix empty WebUI logs when the Terminal view is closed
+Subject: [PATCH 3/4] Fix empty WebUI logs when the Terminal view is closed
 
 ---
  CHANGELOG.md                          |  1 +
