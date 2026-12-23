@@ -1,0 +1,7 @@
+GhostESP-src/
+dist/
+backups/
+*.bin
+*.elf
+*.map
+__pycache__/

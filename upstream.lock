@@ -1,0 +1,6 @@
+repo=GhostESP-Revival/GhostESP
+branch=Development-deki
+commit=0e5d8920fe8036270d4891cd059ceb2b4299f0f7
+esp_idf=v6.1
+device=Arduino Nesso N1
+config=configs/sdkconfig.nesso_n1
