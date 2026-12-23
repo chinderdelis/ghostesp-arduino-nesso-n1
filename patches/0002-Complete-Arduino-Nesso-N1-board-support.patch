@@ -1,4 +1,4 @@
-From e0055d67896fe965d0786db1f2e950bc5fce8971 Mon Sep 17 00:00:00 2001
+From 742a0af76dd4f7fa52864513d2833479b1193027 Mon Sep 17 00:00:00 2001
 From: chinderdelis <62119203+chinderdelis@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 07:19:43 +0100
 Subject: [PATCH 2/4] Complete Arduino Nesso N1 board support
@@ -14,7 +14,7 @@ Register the build target and splash name, document the board in the compatibili
  6 files changed, 18 insertions(+), 15 deletions(-)
 
 diff --git a/.github/workflows/compile_all.yml b/.github/workflows/compile_all.yml
-index e35f46b7a..e7164f998 100644
+index 7dc470bc5..5020ebcf8 100644
 --- a/.github/workflows/compile_all.yml
 +++ b/.github/workflows/compile_all.yml
 @@ -69,6 +69,7 @@ jobs:
@@ -26,7 +26,7 @@ index e35f46b7a..e7164f998 100644
            - { name: "Sunton_LCD",              idf_target: "esp32s3", sdkconfig_file: "configs/sdkconfig.sunton7inch",                     zip_name: "Sunton_LCD.zip", ota: true, board_key: "sunton7inch" }
            - { name: "JC3248W535EN_LCD",        idf_target: "esp32s3", sdkconfig_file: "configs/sdkconfig.JC3248W535EN",                    zip_name: "JC3248W535EN_LCD.zip", ota: true, board_key: "JC3248W535EN" }
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 8cb407f57..f6fafbf01 100644
+index 5a51e5b3a..ca2775e59 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -8,6 +8,7 @@ Untagged entries are by ([@jaylikesbunda](https://github.com/jaylikesbunda)). A
@@ -78,10 +78,10 @@ index 8fdf7c194..058fb1461 100644
  | Elecrow CrowPanel Advance 4.3″ | ESP32-S3 | `CrowPanel_Advance_43.zip` | |
  | Elecrow CrowPanel Advance 5″ | ESP32-S3 | `CrowPanel_Advance_5.zip` | |
 diff --git a/main/managers/display_manager.c b/main/managers/display_manager.c
-index 05cfccd4b..5a07ca191 100644
+index 1f3d8b458..c9205265d 100644
 --- a/main/managers/display_manager.c
 +++ b/main/managers/display_manager.c
-@@ -5742,34 +5742,29 @@ void hardware_input_task(void *pvParameters) {
+@@ -5760,34 +5760,29 @@ void hardware_input_task(void *pvParameters) {
   #endif
  
  #ifdef CONFIG_ARDUINO_NESSO_N1

@@ -34,9 +34,9 @@ GhostESP is developed by the GhostESP-Revival team and contributors. All of the 
 
 | | |
 |---|---|
-| Upstream base | `Development-deki` at commit `0e5d8920f` (after `v2.2.3-pre4`) |
+| Upstream base | `Development-deki` at commit `bb2d5ab35` (after `v2.2.3-pre4`) |
 | Toolchain | ESP-IDF v6.1 |
-| Release | `v2.2.3-pre4+nesso.1` |
+| Release | `v2.2.3-pre4+nesso.2` |
 | Patches | 4, in `patches/` |
 | Application size | about 4.2 MB of a 6 MB application partition |
 | Free heap after boot | about 42 KB (no PSRAM on this board) |
@@ -53,8 +53,9 @@ GhostESP is developed by the GhostESP-Revival team and contributors. All of the 
 | Wi-Fi scan | tested | serial console and interface |
 | Bluetooth LE scan | tested | serial console |
 | Web interface | tested | from a phone |
-| Web interface terminal output | tested, fixed by patch 3 | from a phone |
+| Web interface terminal output | tested, fix merged upstream in #461 | from a phone |
 | LoRa send and receive (EU868, MediumFast) | tested | with a second Meshtastic node |
+| LoRa off and on again | tested | two cycles, one message sent after each start |
 | Meshtastic phone app over Bluetooth | tested | from a phone |
 | Wi-Fi + BLE + LoRa together | tested | 5.5 minutes, no restarts |
 
@@ -179,9 +180,9 @@ The radio and the display share one SPI bus, and several control lines are not o
 | Keys | KEY1 is read from the expander and sent as Select |
 | Battery gauge | BQ27220 is only read; its configuration is not written |
 | SD card | probing is skipped, because there is no slot and probing detaches the display from the bus |
-| Web interface | patch 3 serves the terminal history also while the Terminal screen is closed |
+| LoRa restart | the SX1262 is woken from sleep, as the board has no radio reset line (patch 4, by [jaylikesbunda](https://github.com/jaylikesbunda)) |
 
-Changes that also affect other boards are the DMA channel on ESP32-C6, the SPI host selection and the web interface fix. They were tested on the Nesso N1 only.
+Changes that also affect other boards are the DMA channel on ESP32-C6, the SPI host selection and the radio wake-up on boards without a reset line. They were tested on the Nesso N1 only.
 
 Pin assignments are in [docs/pinout.md](docs/pinout.md), hardware notes in [docs/hardware.md](docs/hardware.md).
 
@@ -227,6 +228,7 @@ This port exists because of the people who wrote GhostESP:
 
 - [GhostESP: Revival](https://github.com/GhostESP-Revival/GhostESP), maintained by [jaylikesbunda](https://github.com/jaylikesbunda) with its contributors;
 - [Spooks4576](https://github.com/Spooks4576), original GhostESP developer;
+- jaylikesbunda, who also fixed the LoRa restart and LNA switching of this port (patch 4);
 - everyone listed in the [upstream credits](https://github.com/GhostESP-Revival/GhostESP#credits).
 
 The LoRa support builds on the upstream work that uses [Meshtastic](https://meshtastic.org) as its reference; Meshtastic is a registered trademark of its owner. The GhostESP name is used here to describe compatibility, following the project's [brand guidelines](https://github.com/GhostESP-Revival/GhostESP/blob/Development-deki/BRAND_GUIDELINES.md).

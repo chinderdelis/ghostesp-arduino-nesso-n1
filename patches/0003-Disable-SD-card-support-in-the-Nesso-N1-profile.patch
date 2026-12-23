@@ -1,7 +1,7 @@
-From d5a8698e6dedf280c772ffe8a94ea004ea3a1a4c Mon Sep 17 00:00:00 2001
+From d705169d1b4a8413b81d288631aab344a169e55e Mon Sep 17 00:00:00 2001
 From: chinderdelis <62119203+chinderdelis@users.noreply.github.com>
 Date: Wed, 23 Dec 2026 09:41:32 +0100
-Subject: [PATCH 4/4] Disable SD card support in the Nesso N1 profile
+Subject: [PATCH 3/4] Disable SD card support in the Nesso N1 profile
 
 ---
  configs/sdkconfig.nesso_n1                                      | 2 +-

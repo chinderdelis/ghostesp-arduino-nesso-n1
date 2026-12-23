@@ -35,6 +35,16 @@ All tests were run on one Arduino Nesso N1.
 |---|---|
 | Web interface terminal shows command output with the Terminal screen closed | from a phone |
 
+## Updated build (2026-12-23)
+
+| Feature | How |
+|---|---|
+| `lora on`, then two `lora off` / `lora on` cycles | serial console, radio ok every time |
+| One message sent after each start | all received by a second Meshtastic node |
+
+Not checked on this build: receiving after a restart, the LNA write failure
+path, display and touch.
+
 ## Not tested
 
 - Other ESP32-C6 boards: `default.esp32c6` and `ghostboard` were built, not run.

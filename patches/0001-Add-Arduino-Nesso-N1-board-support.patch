@@ -1,4 +1,4 @@
-From 1fafe4c5ee7b359a652fe9d52bfb88970707257b Mon Sep 17 00:00:00 2001
+From b9ba6e935464ef06b8f926926a869c4279ccf2a9 Mon Sep 17 00:00:00 2001
 From: chinderdelis <62119203+chinderdelis@users.noreply.github.com>
 Date: Tue, 22 Dec 2026 19:57:14 +0100
 Subject: [PATCH 1/4] Add Arduino Nesso N1 board support
@@ -61,7 +61,7 @@ index d4702dcee..8e1ae5933 100644
      #endif
  #if ESP_IDF_VERSION < ESP_IDF_VERSION_VAL(4,3,0)
 diff --git a/components/lvgl_esp32_drivers/lvgl_tft/disp_spi.c b/components/lvgl_esp32_drivers/lvgl_tft/disp_spi.c
-index cf9788085..42e1880cc 100644
+index d94458108..d22dad7e1 100644
 --- a/components/lvgl_esp32_drivers/lvgl_tft/disp_spi.c
 +++ b/components/lvgl_esp32_drivers/lvgl_tft/disp_spi.c
 @@ -188,6 +188,9 @@ esp_err_t disp_spi_add_device_with_speed(spi_host_device_t host, int clock_speed
@@ -251,7 +251,7 @@ index 000000000..c3e1cfd74
 +
 +#endif
 diff --git a/components/lvgl_esp32_drivers/lvgl_tft/st7789.c b/components/lvgl_esp32_drivers/lvgl_tft/st7789.c
-index 39510ea78..ca0d40e6f 100644
+index d547c84a5..3dc7d0ff9 100644
 --- a/components/lvgl_esp32_drivers/lvgl_tft/st7789.c
 +++ b/components/lvgl_esp32_drivers/lvgl_tft/st7789.c
 @@ -114,7 +114,7 @@ void st7789_init(void)
@@ -3182,10 +3182,10 @@ index 000000000..0bd53b223
 +CONFIG_LORA_REGION_EU868=y
 +CONFIG_MESHCORE_REGION_EU=y
 diff --git a/main/Kconfig.projbuild b/main/Kconfig.projbuild
-index 9732da4cb..64b7e7e63 100644
+index 1a1131ec5..ed8160037 100644
 --- a/main/Kconfig.projbuild
 +++ b/main/Kconfig.projbuild
-@@ -261,6 +261,15 @@ menu "Ghost ESP Options"
+@@ -269,6 +269,15 @@ menu "Ghost ESP Options"
          help
              Enable support for JC3248W535EN LCD.
  
@@ -3201,7 +3201,7 @@ index 9732da4cb..64b7e7e63 100644
      config WAVESHARE_C5_35_LCD
          bool "Enable Waveshare ESP32-C5-Touch-LCD-3.5"
          default n
-@@ -1371,6 +1380,9 @@ menu "Ghost ESP Options"
+@@ -1379,6 +1388,9 @@ menu "Ghost ESP Options"
                  config LORA_TCXO_1V8
                      bool "1.8 V (Heltec V3)"
  
@@ -3212,7 +3212,7 @@ index 9732da4cb..64b7e7e63 100644
                      bool "3.3 V (Elecrow CrowPanel module)"
              endchoice
 diff --git a/main/main.c b/main/main.c
-index 37cacbf84..b47030953 100644
+index 024ecbec7..ce51dc209 100644
 --- a/main/main.c
 +++ b/main/main.c
 @@ -1049,6 +1049,11 @@ void app_main(void) {
@@ -3228,7 +3228,7 @@ index 37cacbf84..b47030953 100644
          /* GPIO7 is the factory display-power enable, not a UART input. This
           * board has no wired peer-comm header, so leave the optional manager
 diff --git a/main/managers/display_manager.c b/main/managers/display_manager.c
-index 317f8bfde..05cfccd4b 100644
+index 38470450d..1f3d8b458 100644
 --- a/main/managers/display_manager.c
 +++ b/main/managers/display_manager.c
 @@ -14,6 +14,9 @@
@@ -3253,7 +3253,7 @@ index 317f8bfde..05cfccd4b 100644
  #endif
    lvgl_driver_init();
  #endif
-@@ -4500,6 +4508,10 @@ void display_manager_resume_input_task(void) {
+@@ -4509,6 +4517,10 @@ void display_manager_resume_input_task(void) {
  }
  
  static void display_manager_set_backlight_raw(uint8_t percentage) {
@@ -3264,7 +3264,7 @@ index 317f8bfde..05cfccd4b 100644
      // Clamp to user setting
      uint8_t max_brightness = settings_get_max_screen_brightness(&G_Settings);
  
-@@ -5729,6 +5741,39 @@ void hardware_input_task(void *pvParameters) {
+@@ -5747,6 +5759,39 @@ void hardware_input_task(void *pvParameters) {
  #endif
   #endif
  
