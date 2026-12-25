@@ -235,6 +235,8 @@ The LoRa support builds on the upstream work that uses [Meshtastic](https://mesh
 
 Thank you to the authors for a firmware with a board-profile system that makes a port like this possible.
 
+Nesso N1 port by [Antonino Albanese (chinderdelis)](https://github.com/chinderdelis).
+
 ---
 
 ## Italiano
